@@ -11,6 +11,12 @@ const models = [
     creator: "Ermell",
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    showcaseSpecs: [
+      { label: "엔진", value: "자료 미기재" },
+      { label: "최고출력", value: "자료 미기재" },
+      { label: "구동 방식", value: "전륜 · 후륜 (세대별 상이)" },
+      { label: "차체 유형", value: "패스트백 · 해치백 · 세단" }
+    ],
     number: "01"
   },
   {
@@ -142,6 +148,22 @@ function observeScrollReveal(elements) {
     }
     scrollRevealObserver.observe(element);
   });
+}
+
+function renderHeroDetails(model) {
+  const total = String(models.length).padStart(2, "0");
+  document.querySelector("#hero-watermark").textContent = model.name.toUpperCase();
+  document.querySelector("#hero-current-index").textContent = model.number;
+  document.querySelector("#hero-total-count").textContent = total;
+  document.querySelector("#hero-caption-model").textContent = model.name.toUpperCase();
+  document.querySelector("#hero-caption-index").textContent = `MODEL ${model.number}`;
+  document.querySelector("#hero-specs").innerHTML = model.showcaseSpecs
+    .map(({ label, value }) => `<div class="hero-spec"><dt>${label}</dt><dd>${value}</dd></div>`)
+    .join("");
+
+  const currentLink = document.querySelector(`.hero-feature-link[data-model="${model.number}"]`);
+  currentLink?.classList.add("is-current");
+  currentLink?.setAttribute("aria-current", "true");
 }
 
 function renderModels(filter = "all") {
@@ -447,5 +469,6 @@ function staggerHeroTitle() {
 }
 
 staggerHeroTitle();
+renderHeroDetails(models[0]);
 renderModels();
 observeScrollReveal(document.querySelectorAll(".section-heading, .catalog-toolbar, .catalog-note, .archive-banner"));

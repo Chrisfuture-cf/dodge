@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=liquid-glass-4">
-    <script src="model-stories.js?v=liquid-glass-4" defer></script>
-    <script src="app.js?v=liquid-glass-4" defer></script>
+    <link rel="stylesheet" href="styles.css?v=liquid-glass-5">
+    <script src="model-stories.js?v=liquid-glass-5" defer></script>
+    <script src="app.js?v=liquid-glass-5" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -32,10 +32,13 @@
           <a class="hero-link" href="#models">모델 컬렉션 보기 <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <div class="hero-number">01 <span>/</span> 07</div>
+          <p class="hero-watermark" id="hero-watermark"></p>
+          <div class="hero-floor"></div>
+          <div class="hero-number"><span id="hero-current-index"></span><span class="hero-number-separator">/</span><span id="hero-total-count"></span></div>
           <img class="hero-car" src="assets/charger-cutout.webp" alt="" fetchpriority="high" decoding="async">
-          <p class="hero-art-caption">CHARGER <span>MODEL 01</span></p>
+          <p class="hero-art-caption"><span id="hero-caption-model"></span><span id="hero-caption-index"></span></p>
         </div>
+        <dl class="hero-specs" id="hero-specs" aria-label="대표 모델 주요 정보"></dl>
         <nav class="hero-feature-links" aria-label="대표 모델 바로 보기">
           <a class="hero-feature-link" href="#model-01" data-model="01" aria-label="Charger 모델 상세 보기"><span class="feature-index">01</span><strong>CHARGER</strong><span class="feature-arrow" aria-hidden="true">↗</span></a>
           <a class="hero-feature-link" href="#model-02" data-model="02" aria-label="Challenger 모델 상세 보기"><span class="feature-index">02</span><strong>CHALLENGER</strong><span class="feature-arrow" aria-hidden="true">↗</span></a>
