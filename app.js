@@ -12,8 +12,8 @@ const models = [
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     showcaseSpecs: [
-      { label: "엔진", value: "자료 미기재" },
-      { label: "최고출력", value: "자료 미기재" },
+      { label: "엔진", value: "6.4 L HEMI V8" },
+      { label: "최고출력", value: "485 hp" },
       { label: "구동 방식", value: "전륜 · 후륜 (세대별 상이)" },
       { label: "차체 유형", value: "패스트백 · 해치백 · 세단" }
     ],
