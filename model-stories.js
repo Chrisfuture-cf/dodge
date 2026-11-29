@@ -458,5 +458,259 @@ const modelStories = {
         points: ["1984년형으로 미니밴 시장에 등장", "Caravan과 Grand Caravan으로 공간 선택을 확장", "2020년 생산 종료까지 가족 이동의 기준을 제시"]
       }
     ]
+  },
+  Magnum: {
+    source: "https://en.wikipedia.org/wiki/Dodge_Magnum",
+    slides: [
+      {
+        type: "cover",
+        kicker: "MODEL STORY / 08",
+        title: "Magnum",
+        strap: "ONE NAME, THREE DISTINCT ERAS",
+        lead: "Magnum은 한 가지 차체를 뜻하지 않습니다. 북미 쿠페, 멕시코 시장의 별도 쿠페, 2000년대 후륜구동 왜건까지 서로 다른 자동차가 같은 이름을 이어받았습니다.",
+        tags: ["1978–1979 북미 쿠페", "1983–1988 멕시코", "2005–2008 왜건"]
+      },
+      {
+        type: "timeline",
+        kicker: "01 / NAMEPLATE HISTORY",
+        title: "시장이 달라지며 차도 달라졌다",
+        lead: "아래 연도는 각 지역의 모델 연식입니다. Magnum이라는 이름이 여러 플랫폼과 차체에 쓰였으므로 한 세대로 묶지 않습니다.",
+        events: [
+          { year: "1978–1979", title: "북미 B-body 쿠페", body: "미국·캐나다에서 판매된 대형 2도어 쿠페로, Charger의 후속 성격을 이어받았습니다." },
+          { year: "1983–1988", title: "멕시코 시장 모델", body: "멕시코에서는 별도의 후륜구동 M-body 및 전륜구동 K-car 기반 2도어 모델에 Magnum 이름이 사용됐습니다." },
+          { year: "2005–2008", title: "LX 스테이션 왜건", body: "북미의 현대적인 후륜구동 LX 플랫폼을 사용한 5도어 왜건으로 이름이 다시 등장했습니다." }
+        ]
+      },
+      {
+        type: "chapter",
+        kicker: "02 / THREE DIFFERENT CARS",
+        title: "같은 배지, 다른 맥락",
+        lead: "Magnum의 아카이브는 이름만으로 세대나 사양을 추정하면 안 되는 대표적인 사례입니다.",
+        cards: [
+          { label: "BODY", title: "쿠페에서 왜건으로", body: "1970년대 북미형과 멕시코형은 2도어 쿠페였고, 2000년대 모델은 짐 공간을 키운 스테이션 왜건이었습니다." },
+          { label: "MARKET", title: "지역별 모델 구분", body: "멕시코형은 북미형과 차체 기반이 다른 별도 모델이었습니다. 같은 이름을 사용해도 세대가 직접 이어진 것은 아닙니다." },
+          { label: "ARCHIVE NOTE", title: "사진과 연식을 함께 확인", body: "대표 사진은 2008년 Magnum SE입니다. 다른 시기의 Magnum 제원과 혼합하지 않도록 출처와 연식을 분리해 표시합니다." }
+        ]
+      },
+      {
+        type: "closing",
+        kicker: "03 / THE TAKEAWAY",
+        title: "Magnum은 하나의 차체가 아닌 이름의 기록이다.",
+        lead: "세 시장과 세 시대의 차이를 함께 봐야 이 모델의 연혁을 정확하게 읽을 수 있습니다.",
+        points: ["북미 1978–1979 쿠페", "멕시코 1983–1988 별도 모델", "북미 2005–2008 LX 왜건"]
+      }
+    ]
+  },
+  "Neon / SRT-4": {
+    source: "https://en.wikipedia.org/wiki/Dodge_Neon",
+    slides: [
+      {
+        type: "cover",
+        kicker: "MODEL STORY / 09",
+        title: "Neon",
+        strap: "A COMPACT WITH A PERFORMANCE ALTER EGO",
+        lead: "Neon은 두 세대의 컴팩트카로 북미에서 판매됐고, 마지막 세대에는 터보 퍼포먼스 파생형 SRT-4가 더해졌습니다. 이후 지역 시장에서 같은 이름이 다시 쓰였습니다.",
+        tags: ["1995–2005 북미", "2003–2005 SRT-4", "2016–2020 지역형"]
+      },
+      {
+        type: "timeline",
+        kicker: "01 / GENERATIONS",
+        title: "실용적인 세단과 SRT의 연결",
+        lead: "Neon과 SRT-4의 연식은 북미 모델 연식 기준입니다. 2016년 이후 지역형 Neon은 별도 플랫폼을 사용했습니다.",
+        events: [
+          { year: "1995–1999", title: "1세대 Neon", body: "전륜구동 컴팩트 세단으로 출시됐으며 일부 시장에서는 다른 브랜드명으로 판매됐습니다." },
+          { year: "2000–2005", title: "2세대 Neon", body: "새 차체와 실내로 이어진 세대입니다. 이 기간 중 Dodge는 SRT-4 퍼포먼스 파생형을 선보였습니다." },
+          { year: "2003–2005", title: "Neon SRT-4", body: "2세대 Neon을 바탕으로 한 4도어 고성능 버전으로, 별도 SRT 모델로 판매됐습니다." },
+          { year: "2016–2020", title: "지역 시장의 Neon", body: "멕시코와 중동에서는 Fiat Tipo 기반 세단이 Dodge Neon 이름으로 판매됐습니다. 앞선 북미 세대와는 다른 차입니다." }
+        ]
+      },
+      {
+        type: "chapter",
+        kicker: "02 / EVERYDAY TO SRT",
+        title: "작은 차에 담긴 넓은 성격",
+        lead: "Neon의 연혁은 기본형 컴팩트 세단과 한정된 시기의 SRT-4를 구분해서 볼 때 선명해집니다.",
+        cards: [
+          { label: "COMPACT", title: "도심형 세단의 역할", body: "Neon은 접근하기 쉬운 크기의 컴팩트 모델로, 북미와 여러 해외 시장에서 서로 다른 이름으로 판매됐습니다." },
+          { label: "SRT-4", title: "같은 기반, 다른 목적", body: "SRT-4는 일반 Neon과 구별되는 퍼포먼스 파생형입니다. 사진은 2003–2005년형 SRT-4이며 다른 세대의 사양을 뜻하지 않습니다." },
+          { label: "REGIONAL RETURN", title: "이름의 재사용", body: "2016–2020년형 지역 모델은 원래 Neon과 기술적 계보가 다릅니다. 이 아카이브는 두 시기를 별도 세대로 구분합니다." }
+        ]
+      },
+      {
+        type: "closing",
+        kicker: "03 / THE TAKEAWAY",
+        title: "Neon의 중심에는 실용성과 SRT의 예외가 함께 있다.",
+        lead: "세대·시장·트림을 나누어 볼수록 이름의 쓰임이 정확히 드러납니다.",
+        points: ["북미 Neon은 1995–2005년형", "SRT-4는 2003–2005년형 파생 모델", "2016–2020년 지역형은 다른 기반"]
+      }
+    ]
+  },
+  Caliber: {
+    source: "https://en.wikipedia.org/wiki/Dodge_Caliber",
+    slides: [
+      {
+        type: "cover",
+        kicker: "MODEL STORY / 10",
+        title: "Caliber",
+        strap: "A SINGLE GENERATION, A DISTINCT SHAPE",
+        lead: "2007–2012년형으로 판매된 Caliber는 닷지의 컴팩트 해치백입니다. 높은 차체와 실용적인 5도어 구성이 당시 크로스오버 감각을 담았습니다.",
+        tags: ["2007–2012 모델 연식", "5도어 해치백", "단일 세대"]
+      },
+      {
+        type: "timeline",
+        kicker: "01 / MODEL YEARS",
+        title: "한 세대에 집중된 컴팩트 모델",
+        lead: "Caliber는 북미 기준 단일 세대로 전개됐습니다. 연식별 파워트레인 선택은 시장과 트림에 따라 달라집니다.",
+        events: [
+          { year: "2007", title: "첫 모델 연식", body: "Neon 이후의 컴팩트 차급을 맡은 5도어 모델로 북미 판매를 시작했습니다." },
+          { year: "2007–2012", title: "단일 세대 판매", body: "차체 형태를 유지한 채 트림과 사양이 연식별로 달라졌습니다. 연혁상 별도의 2세대는 없습니다." },
+          { year: "2012", title: "마지막 모델 연식", body: "Caliber의 생산이 종료됐고 이후 Dodge의 컴팩트 차급은 Dart로 이어졌습니다." }
+        ]
+      },
+      {
+        type: "chapter",
+        kicker: "02 / DESIGN & USE",
+        title: "해치백의 실용성을 높인 차체",
+        lead: "Caliber는 전통적인 세단 대신 높은 차체와 뒷문을 갖춘 형태로 실내 접근과 적재 활용을 강조했습니다.",
+        cards: [
+          { label: "BODY", title: "5도어 해치백", body: "후면 도어를 통해 짐을 싣기 쉬운 컴팩트 차체를 구성했습니다. 시장에 따라 SUV·크로스오버 성격으로 소개되기도 했습니다." },
+          { label: "LINEUP", title: "한 세대의 여러 트림", body: "모델 연식과 시장별 구성이 달라 단일 엔진이나 출력을 대표 사양처럼 제시하지 않았습니다." },
+          { label: "ARCHIVE NOTE", title: "기간을 먼저 확인", body: "이 컬렉션은 판매 모델 연식을 2007–2012년으로 표시합니다. 개별 차량의 생산 일자와 모델 연식은 다를 수 있습니다." }
+        ]
+      },
+      {
+        type: "closing",
+        kicker: "03 / THE TAKEAWAY",
+        title: "Caliber는 짧고 분명한 한 세대의 기록이다.",
+        lead: "5도어 컴팩트 차체로 Neon 다음의 자리를 맡았고, 2012년형을 끝으로 막을 내렸습니다.",
+        points: ["2007–2012 북미 모델 연식", "단일 세대의 5도어 해치백", "엔진·출력은 연식과 트림별로 구분"]
+      }
+    ]
+  },
+  Journey: {
+    source: "https://en.wikipedia.org/wiki/Dodge_Journey",
+    slides: [
+      {
+        type: "cover",
+        kicker: "MODEL STORY / 11",
+        title: "Journey",
+        strap: "A FAMILY CROSSOVER, TWO REGIONAL STORIES",
+        lead: "북미 Journey는 2009–2020년형 중형 크로스오버 SUV로 이어졌습니다. 2021년부터 멕시코에서 판매된 동명 차량은 다른 제조사 기반의 지역형입니다.",
+        tags: ["2009–2020 북미 원형", "3열 구성", "2021– 멕시코 지역형"]
+      },
+      {
+        type: "timeline",
+        kicker: "01 / TWO JOURNEYS",
+        title: "원형과 멕시코 지역형을 구분",
+        lead: "이름이 같더라도 2021년 이후 멕시코 판매 모델은 북미 원형의 다음 세대가 아닙니다.",
+        events: [
+          { year: "2009", title: "북미 원형 출시", body: "2009년형으로 출시된 중형 크로스오버는 여러 좌석 구성과 트림을 제공했습니다." },
+          { year: "2011", title: "중간 변경", body: "외관과 실내, 구성이 다듬어졌지만 원형 Journey의 기본 세대는 이어졌습니다." },
+          { year: "2020", title: "북미 생산 종료", body: "원형 Journey의 북미 생산이 종료됐습니다. 이 시기를 이후 멕시코 지역형과 혼합하지 않습니다." },
+          { year: "2021–", title: "멕시코 한정 이름의 재사용", body: "멕시코에서 Dodge Journey 이름으로 판매된 후속 지역형은 GAC Trumpchi GS5 기반의 별도 모델입니다." }
+        ]
+      },
+      {
+        type: "chapter",
+        kicker: "02 / SPACE & PURPOSE",
+        title: "가족용 크로스오버의 역할",
+        lead: "북미 원형은 중형 차체 안에 승객과 짐을 함께 수용하는 실용적인 SUV로 구성됐습니다.",
+        cards: [
+          { label: "PACKAGING", title: "여러 좌석 구성", body: "세부 좌석 구성은 연식과 트림에 따라 다릅니다. 모든 Journey가 같은 좌석 수를 가졌다고 단정하지 않습니다." },
+          { label: "IDENTITY", title: "중형 크로스오버", body: "승용차 기반의 주행 특성과 SUV 형태를 함께 가진 모델로, Dodge 라인업의 가족용 선택지를 담당했습니다." },
+          { label: "REGIONAL NOTE", title: "시장별 모델을 따로 기록", body: "멕시코의 2021년 이후 모델은 다른 차체 기반이므로 북미 원형의 세대 연장으로 계산하지 않았습니다." }
+        ]
+      },
+      {
+        type: "closing",
+        kicker: "03 / THE TAKEAWAY",
+        title: "Journey라는 이름 아래 두 지역의 이야기가 있다.",
+        lead: "북미 원형의 판매 기간과 멕시코 지역형의 이름 사용을 구분해 살펴보세요.",
+        points: ["북미 원형은 2009–2020 모델 연식", "세부 좌석·사양은 연식과 트림별 상이", "2021년 이후 멕시코 모델은 별도 기반"]
+      }
+    ]
+  },
+  Avenger: {
+    source: "https://en.wikipedia.org/wiki/Dodge_Avenger",
+    slides: [
+      {
+        type: "cover",
+        kicker: "MODEL STORY / 12",
+        title: "Avenger",
+        strap: "COUPE FIRST. SEDAN LATER.",
+        lead: "Avenger는 1990년대 쿠페로 처음 판매됐고, 2008년형부터는 중형 세단으로 돌아왔습니다. 두 시기의 차체와 역할은 분명히 다릅니다.",
+        tags: ["1995–2000 쿠페", "2008–2014 세단", "두 세대"]
+      },
+      {
+        type: "timeline",
+        kicker: "01 / MODEL YEARS",
+        title: "쿠페와 세단, 두 번의 등장",
+        lead: "카드의 범위는 북미 모델 연식 기준이며, 출시 연도와 첫 모델 연식은 다를 수 있습니다.",
+        events: [
+          { year: "1995–2000", title: "첫 세대 쿠페", body: "1995년형으로 북미에 등장해 2000년형까지 판매된 2도어 쿠페입니다." },
+          { year: "2008–2014", title: "두 번째 세대 세단", body: "2008년형에 4도어 중형 세단으로 이름이 돌아왔고, 2014년형을 끝으로 단종됐습니다." },
+          { year: "2015", title: "라인업 재편", body: "중형 세단은 Chrysler 200 중심으로 재편됐고 Dodge의 소형 세단 역할은 Dart가 맡았습니다." }
+        ]
+      },
+      {
+        type: "chapter",
+        kicker: "02 / TWO BODY STYLES",
+        title: "같은 이름, 다른 차급과 비례",
+        lead: "세대 사이에는 긴 공백이 있고, 재등장한 Avenger는 첫 쿠페를 그대로 이어받은 차가 아니었습니다.",
+        cards: [
+          { label: "1995–2000", title: "스포티한 쿠페", body: "첫 Avenger는 2도어 쿠페로, 초기 모델 사진과 후대 세단의 제원을 혼합하지 않아야 합니다." },
+          { label: "2008–2014", title: "일상형 중형 세단", body: "두 번째 모델은 네 개의 문을 갖춘 중형 세단으로 가족용과 통근용 수요를 겨냥했습니다." },
+          { label: "ARCHIVE NOTE", title: "세대별 기준을 분리", body: "이 페이지의 대표 이미지는 2012년형 세단입니다. 사진 속 모델과 쿠페 세대의 연식은 별도로 표시합니다." }
+        ]
+      },
+      {
+        type: "closing",
+        kicker: "03 / THE TAKEAWAY",
+        title: "Avenger의 역사는 두 개의 서로 다른 차체로 이어졌다.",
+        lead: "1990년대 쿠페와 2000년대 세단을 구분하면 이름의 변화를 정확히 볼 수 있습니다.",
+        points: ["1995–2000년형 쿠페", "2008–2014년형 중형 세단", "대표 사진은 2012년형 세단"]
+      }
+    ]
+  },
+  Nitro: {
+    source: "https://en.wikipedia.org/wiki/Dodge_Nitro",
+    slides: [
+      {
+        type: "cover",
+        kicker: "MODEL STORY / 13",
+        title: "Nitro",
+        strap: "A SQUARE-SHOULDERED SUV",
+        lead: "Nitro는 2007–2011년형으로 일반 판매된 닷지 중형 SUV입니다. 2012년에는 일부 플릿 판매가 이어져 마지막 기록을 구분할 필요가 있습니다.",
+        tags: ["2007–2011 일반 판매", "2012 플릿 판매", "중형 SUV"]
+      },
+      {
+        type: "timeline",
+        kicker: "01 / MODEL YEARS",
+        title: "한 세대의 각진 SUV",
+        lead: "Nitro는 별도의 세대 교체 없이 한 차체로 판매됐습니다. 일반 판매 모델 연식과 플릿 판매 기록을 나누어 표기합니다.",
+        events: [
+          { year: "2007", title: "첫 모델 연식", body: "각진 외관과 높은 차체를 앞세운 중형 SUV로 라인업에 합류했습니다." },
+          { year: "2007–2011", title: "일반 판매 기간", body: "트림과 사양은 연식별로 달랐지만 기본 차체는 한 세대 동안 유지됐습니다." },
+          { year: "2012", title: "플릿 판매", body: "일반 판매 종료 뒤 2012년형 일부가 플릿 대상으로 이어졌습니다. 소매 판매 기간과 구분해 기록합니다." }
+        ]
+      },
+      {
+        type: "chapter",
+        kicker: "02 / DESIGN",
+        title: "각진 비례로 구분되는 SUV",
+        lead: "Nitro는 부드러운 곡선보다 수직적인 전면과 각진 휠 아치를 강조한 디자인으로 당시 Dodge SUV의 개성을 드러냈습니다.",
+        cards: [
+          { label: "PROPORTION", title: "높고 곧은 차체", body: "수직적인 전면부와 높은 벨트라인이 강한 존재감을 만들었습니다." },
+          { label: "SEGMENT", title: "중형 SUV", body: "5도어 SUV 형태로 제공됐으며, 세부 구동 방식과 엔진 구성은 연식 및 트림에 따라 달랐습니다." },
+          { label: "ARCHIVE NOTE", title: "2012년 기록 구분", body: "자료에서는 2012년을 일반 소매 판매와 같은 기간으로 묶지 않고 플릿 판매로 따로 표시합니다." }
+        ]
+      },
+      {
+        type: "closing",
+        kicker: "03 / THE TAKEAWAY",
+        title: "Nitro는 짧은 세대와 분명한 디자인으로 남았다.",
+        lead: "일반 판매와 마지막 플릿 연식을 구분해 기록한 Dodge SUV입니다.",
+        points: ["2007–2011년형 일반 판매", "2012년형 플릿 판매", "연식·트림별 제원은 별도 확인"]
+      }
+    ]
   }
 };

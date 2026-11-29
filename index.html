@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=hero-blur-in-2">
-    <script src="model-stories.js?v=liquid-glass-5" defer></script>
-    <script src="app.js?v=hero-blur-in-2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=model-collection-13">
+    <script src="model-stories.js?v=model-collection-13" defer></script>
+    <script src="app.js?v=model-collection-13" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -20,7 +20,7 @@
         <a href="#models">모델 둘러보기</a>
         <a href="#about">닷지 아카이브</a>
       </nav>
-      <a class="header-index" href="#models">01 — 07</a>
+      <a class="header-index" id="header-index" href="#models">01 — 13</a>
     </header>
 
     <main>
@@ -28,7 +28,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> DODGE MODEL ARCHIVE</p>
           <h1 id="hero-title">서로 다른<br>시대의 닷지.</h1>
-          <p class="hero-description">퍼포먼스의 상징부터 일상을 위한 SUV까지.<br>닷지를 대표하는 일곱 모델을 만나보세요.</p>
+          <p class="hero-description">퍼포먼스의 상징부터 일상을 위한 SUV까지.<br>닷지를 대표하는 모델을 만나보세요.</p>
           <a class="hero-link" href="#models">모델 컬렉션 보기 <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -60,15 +60,18 @@
         </div>
         <div class="catalog-toolbar">
           <div class="filter-list" role="group" aria-label="차종 카테고리 필터">
-            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">전체 <span>07</span></button>
-            <button class="filter-button" type="button" data-filter="performance" aria-pressed="false">퍼포먼스 <span>03</span></button>
-            <button class="filter-button" type="button" data-filter="suv" aria-pressed="false">SUV <span>02</span></button>
-            <button class="filter-button" type="button" data-filter="heritage" aria-pressed="false">헤리티지 <span>02</span></button>
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">전체 <span>00</span></button>
+            <button class="filter-button" type="button" data-filter="performance" aria-pressed="false">퍼포먼스 <span>00</span></button>
+            <button class="filter-button" type="button" data-filter="muscle" aria-pressed="false">머슬 <span>00</span></button>
+            <button class="filter-button" type="button" data-filter="suv" aria-pressed="false">SUV <span>00</span></button>
+            <button class="filter-button" type="button" data-filter="crossover" aria-pressed="false">크로스오버 <span>00</span></button>
+            <button class="filter-button" type="button" data-filter="sports-car" aria-pressed="false">스포츠카 <span>00</span></button>
+            <button class="filter-button" type="button" data-filter="heritage" aria-pressed="false">헤리티지 <span>00</span></button>
           </div>
-          <p class="result-count" aria-live="polite">SHOWING <span id="visible-count">07</span> MODELS</p>
+          <p class="result-count" aria-live="polite">SHOWING <span id="visible-count">13</span> MODELS</p>
         </div>
         <div class="model-grid" id="model-grid" aria-live="polite"></div>
-        <p class="catalog-note">※ 대표 모델을 소개하는 비공식 아카이브입니다. 연식과 시장에 따라 세부 사양 및 판매 여부가 다를 수 있습니다.<br>사진 출처와 라이선스는 각 이미지의 링크 및 <a href="PHOTO_CREDITS.md">사진 크레딧 안내</a>에서 확인할 수 있습니다.</p>
+        <p class="catalog-note">※ 대표 모델을 소개하는 비공식 아카이브입니다. 카드의 연도는 모델 연식 기준이며, 지역별 별도 판매와 플릿 판매는 따로 표시했습니다. 세부 사양은 세대와 트림에 따라 다를 수 있습니다.<br>사진 출처와 라이선스는 각 이미지의 링크 및 <a href="PHOTO_CREDITS.md">사진 크레딧 안내</a>에서 확인할 수 있습니다.</p>
       </section>
 
       <section class="archive-banner" id="about">
@@ -115,6 +118,19 @@
             </div>
           </div>
         </footer>
+      </div>
+    </dialog>
+
+    <dialog class="gallery-lightbox" id="gallery-lightbox" aria-labelledby="gallery-lightbox-caption">
+      <div class="gallery-lightbox-shell">
+        <button class="gallery-lightbox-close" type="button" aria-label="이미지 확대 닫기">×</button>
+        <button class="gallery-lightbox-control gallery-lightbox-prev" type="button" aria-label="이전 갤러리 이미지 보기">←</button>
+        <figure>
+          <img id="gallery-lightbox-image" alt="">
+          <figcaption id="gallery-lightbox-caption"></figcaption>
+        </figure>
+        <button class="gallery-lightbox-control gallery-lightbox-next" type="button" aria-label="다음 갤러리 이미지 보기">→</button>
+        <p class="gallery-lightbox-count" id="gallery-lightbox-count" aria-live="polite"></p>
       </div>
     </dialog>
   </body>
