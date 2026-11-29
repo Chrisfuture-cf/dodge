@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101011">
+    <meta name="description" content="머슬카의 상징부터 패밀리 SUV까지, 대표적인 닷지 모델을 한눈에 만나보세요.">
+    <title>DODGE / 차종 아카이브</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="Dodge 차종 아카이브 홈">DODGE<span class="wordmark-slashes" aria-hidden="true">//</span></a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="#models">모델 둘러보기</a>
+        <a href="#about">아카이브 안내</a>
+      </nav>
+      <a class="header-index" href="#models"><span></span> MODEL INDEX</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> AMERICAN AUTOMOTIVE ICONS</p>
+          <h1 id="hero-title"><span class="hero-title-line">A NAME.</span><br><span class="hero-title-line hero-highlight">A DIFFERENT</span><br><span class="hero-title-line hero-outline">ATTITUDE.</span></h1>
+          <p class="hero-description">머슬카의 거친 감성부터 일상을 위한 SUV까지.<br>각기 다른 개성으로 기억되는 닷지의 대표 모델을 만나보세요.</p>
+          <a class="hero-link" href="#models">모델 살펴보기 <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-number">01<span>—</span>07</div>
+          <img class="hero-car" src="assets/charger-cutout.webp" alt="">
+          <p class="hero-art-caption">BUILT TO STAND APART <span>EST. 1900</span></p>
+        </div>
+        <div class="hero-bottom"><span>01 / THE DODGE LINEUP</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </section>
+
+      <section class="catalog section-wrap" id="models" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE MODEL ARCHIVE</p>
+            <h2 id="catalog-title">모델 <span>아카이브</span></h2>
+          </div>
+          <p class="section-intro">시대를 대표한 퍼포먼스부터 실용적인 패밀리카까지,<br>서로 다른 얼굴을 가진 닷지의 이름들.</p>
+        </div>
+        <div class="catalog-toolbar">
+          <div class="filter-list" role="group" aria-label="차종 카테고리 필터">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">전체 <span>07</span></button>
+            <button class="filter-button" type="button" data-filter="performance" aria-pressed="false">퍼포먼스 <span>03</span></button>
+            <button class="filter-button" type="button" data-filter="suv" aria-pressed="false">SUV <span>02</span></button>
+            <button class="filter-button" type="button" data-filter="heritage" aria-pressed="false">헤리티지 <span>02</span></button>
+          </div>
+          <p class="result-count" aria-live="polite">SHOWING <span id="visible-count">07</span> MODELS</p>
+        </div>
+        <div class="model-grid" id="model-grid" aria-live="polite"></div>
+        <p class="catalog-note">※ 대표 모델을 소개하는 비공식 아카이브입니다. 연식과 시장에 따라 세부 사양 및 판매 여부가 다를 수 있습니다.<br>사진 출처와 라이선스는 각 이미지의 링크 및 <a href="PHOTO_CREDITS.md">사진 크레딧 안내</a>에서 확인할 수 있습니다.</p>
+      </section>
+
+      <section class="archive-banner" id="about">
+        <div class="banner-mark" aria-hidden="true">///</div>
+        <p class="eyebrow">MORE THAN A BADGE</p>
+        <p>각자의 시대, 각자의 방식으로.<br><span>이름마다 다른 닷지의 이야기.</span></p>
+        <a href="#models">아카이브 다시 보기 <span aria-hidden="true">↑</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="#">DODGE<span class="wordmark-slashes" aria-hidden="true">//</span></a>
+      <p>대표 모델을 중심으로 구성한 비공식 소개 페이지입니다.</p>
+      <span>MODEL ARCHIVE <span class="footer-year">/ 2026</span></span>
+    </footer>
+
+    <dialog class="model-dialog" id="model-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="상세 정보 닫기">×</button>
+      <div class="dialog-art" id="dialog-art">
+        <img src="" alt="">
+        <p class="photo-credit dialog-credit" id="dialog-credit"></p>
+      </div>
+      <div class="dialog-content">
+        <p class="eyebrow" id="dialog-category"></p>
+        <h2 id="dialog-title"></h2>
+        <p class="dialog-period" id="dialog-period"></p>
+        <p class="dialog-description" id="dialog-description"></p>
+        <div class="dialog-divider"></div>
+        <p class="dialog-note">모델의 대표적인 특징을 간결하게 소개합니다. 세부 사양은 모델 연식과 시장에 따라 다를 수 있습니다.</p>
+      </div>
+    </dialog>
+  </body>
+</html>
