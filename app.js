@@ -112,12 +112,40 @@ const deckSlideContent = document.querySelector("#deck-slide-content");
 const deckDots = document.querySelector("#deck-dots");
 const deckSlideCount = document.querySelector("#deck-slide-count");
 const deckProgressBar = document.querySelector("#deck-progress-bar");
+const deckFooterCount = document.querySelector("#deck-footer-count");
+const deckFooterProgressBar = document.querySelector("#deck-footer-progress-bar");
 const deckPrevious = document.querySelector(".deck-prev");
 const deckNext = document.querySelector(".deck-next");
+const scrollRevealObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -7% 0px", threshold: 0.08 })
+  : null;
 let activeModel = null;
 let activeSlide = 0;
+let isTransitioning = false;
+let transitionToken = 0;
+let swipeOrigin = null;
+
+function observeScrollReveal(elements) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  [...elements].forEach((element, index) => {
+    element.classList.add("scroll-reveal");
+    element.style.setProperty("--reveal-delay", `${(index % 3) * 65}ms`);
+    if (!scrollRevealObserver || reduceMotion) {
+      element.classList.add("is-revealed");
+      return;
+    }
+    scrollRevealObserver.observe(element);
+  });
+}
 
 function renderModels(filter = "all") {
+  grid.querySelectorAll(".scroll-reveal").forEach((element) => scrollRevealObserver?.unobserve(element));
   const shownModels = models.filter((model) => filter === "all" || model.category === filter);
   grid.innerHTML = shownModels.map((model) => `
     <article class="model-card">
@@ -135,6 +163,7 @@ function renderModels(filter = "all") {
     </article>
   `).join("");
   visibleCount.textContent = String(shownModels.length).padStart(2, "0");
+  observeScrollReveal(grid.querySelectorAll(".model-card"));
 }
 
 filters.forEach((button) => {
@@ -155,11 +184,23 @@ document.addEventListener("click", (event) => {
   activeModel = models.find((item) => item.number === link.dataset.model);
   if (!activeModel) return;
   activeSlide = 0;
+  isTransitioning = true;
   renderPresentationSlide();
   if (!dialog.open) dialog.showModal();
+  completeSlideEntrance();
 });
 
-function renderPresentationSlide() {
+function updatePresentationControls() {
+  const story = modelStories[activeModel.name];
+  deckStage.setAttribute("aria-busy", String(isTransitioning));
+  deckPrevious.disabled = isTransitioning || activeSlide === 0;
+  deckNext.disabled = isTransitioning || activeSlide === story.slides.length - 1;
+  deckDots.querySelectorAll("button").forEach((button) => {
+    button.disabled = isTransitioning;
+  });
+}
+
+function renderPresentationSlide(direction = 1) {
   const story = modelStories[activeModel.name];
   if (!story) throw new Error(`Missing presentation content for ${activeModel.name}`);
   const slide = story.slides[activeSlide];
@@ -242,24 +283,112 @@ function renderPresentationSlide() {
   }
 
   document.querySelector("#dialog-title").textContent = activeModel.name;
-  deckSlideCount.textContent = `${slideNumber} / ${String(story.slides.length).padStart(2, "0")} · ${activeModel.name.toUpperCase()}`;
-  deckProgressBar.style.width = `${((activeSlide + 1) / story.slides.length) * 100}%`;
+  const slideCount = String(story.slides.length).padStart(2, "0");
+  const progress = `${slideNumber} / ${slideCount}`;
+  const progressWidth = `${((activeSlide + 1) / story.slides.length) * 100}%`;
+  deckSlideCount.textContent = `${progress} · ${activeModel.name.toUpperCase()}`;
+  deckFooterCount.textContent = progress;
+  deckProgressBar.style.width = progressWidth;
+  deckFooterProgressBar.style.width = progressWidth;
   deckDots.innerHTML = story.slides.map((_, index) => `
     <button class="deck-dot${index === activeSlide ? " is-active" : ""}" type="button"
       data-slide-index="${index}" aria-label="슬라이드 ${index + 1} 보기"${index === activeSlide ? ' aria-current="step"' : ""}>
       <span>${String(index + 1).padStart(2, "0")}</span>
     </button>
   `).join("");
-  deckPrevious.disabled = activeSlide === 0;
-  deckNext.disabled = activeSlide === story.slides.length - 1;
+  const currentSlide = deckSlideContent.firstElementChild;
+  currentSlide.classList.add("is-entering");
+  currentSlide.style.setProperty("--slide-direction", String(direction));
+  const revealSelectors = [
+    ".deck-eyebrow",
+    ".deck-cover-title",
+    ".deck-cover-strap",
+    ".deck-slide-heading h2",
+    ".deck-closing-copy h2",
+    ".deck-lead",
+    ".deck-tags",
+    ".deck-period",
+    ".deck-info-card",
+    ".deck-timeline li",
+    ".deck-summary-list li",
+    ".deck-source-row",
+    ".deck-cover-art .photo-credit"
+  ].join(", ");
+  currentSlide.querySelectorAll(revealSelectors).forEach((element, index) => {
+    element.classList.add("deck-reveal");
+    element.style.setProperty("--reveal-index", String(index));
+  });
+  updatePresentationControls();
   deckStage.scrollTop = 0;
 }
 
+function removeSlideEntrance(element) {
+  if (!element) return;
+  element.classList.remove("is-entering");
+  element.style.removeProperty("--slide-direction");
+  element.querySelectorAll(".deck-reveal").forEach((reveal) => {
+    reveal.classList.remove("deck-reveal");
+    reveal.style.removeProperty("--reveal-index");
+  });
+}
+
+function cancelSlideTransition() {
+  transitionToken += 1;
+  isTransitioning = false;
+  deckStage.querySelectorAll(".deck-slide-leaving").forEach((slide) => {
+    slide.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+    slide.remove();
+  });
+  const enteringSlide = deckSlideContent.firstElementChild;
+  if (enteringSlide) {
+    enteringSlide.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+    removeSlideEntrance(enteringSlide);
+  }
+  deckStage.setAttribute("aria-busy", "false");
+}
+
+function completeSlideEntrance(leavingSlide = null) {
+  const enteringSlide = deckSlideContent.firstElementChild;
+  const token = ++transitionToken;
+  const animations = [
+    ...enteringSlide.getAnimations({ subtree: true }),
+    ...(leavingSlide ? leavingSlide.getAnimations({ subtree: true }) : [])
+  ];
+
+  const finish = () => {
+    if (token !== transitionToken) return;
+    leavingSlide?.remove();
+    removeSlideEntrance(enteringSlide);
+    isTransitioning = false;
+    updatePresentationControls();
+  };
+
+  if (animations.length === 0) {
+    finish();
+    return;
+  }
+  Promise.all(animations.map((animation) => animation.finished.catch(() => {}))).then(finish);
+}
+
 function goToPresentationSlide(index) {
-  if (!activeModel) return;
+  if (!activeModel || isTransitioning) return;
   const story = modelStories[activeModel.name];
-  activeSlide = Math.max(0, Math.min(index, story.slides.length - 1));
-  renderPresentationSlide();
+  const nextSlide = Math.max(0, Math.min(index, story.slides.length - 1));
+  if (nextSlide === activeSlide) return;
+  const direction = Math.sign(nextSlide - activeSlide);
+  const currentSlide = deckSlideContent.firstElementChild;
+  const leavingSlide = currentSlide.cloneNode(true);
+  leavingSlide.classList.remove("is-entering");
+  leavingSlide.classList.add("deck-slide-leaving");
+  leavingSlide.setAttribute("aria-hidden", "true");
+  leavingSlide.inert = true;
+  leavingSlide.style.setProperty("--slide-direction", String(direction));
+  deckStage.append(leavingSlide);
+
+  isTransitioning = true;
+  activeSlide = nextSlide;
+  renderPresentationSlide(direction);
+  completeSlideEntrance(leavingSlide);
 }
 
 deckPrevious.addEventListener("click", () => goToPresentationSlide(activeSlide - 1));
@@ -268,8 +397,24 @@ deckDots.addEventListener("click", (event) => {
   const button = event.target.closest("[data-slide-index]");
   if (button) goToPresentationSlide(Number(button.dataset.slideIndex));
 });
+deckStage.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+  if (event.target.closest("a, button")) return;
+  swipeOrigin = { x: event.clientX, y: event.clientY };
+});
+deckStage.addEventListener("pointerup", (event) => {
+  if (!swipeOrigin) return;
+  const deltaX = event.clientX - swipeOrigin.x;
+  const deltaY = event.clientY - swipeOrigin.y;
+  swipeOrigin = null;
+  if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+  goToPresentationSlide(activeSlide + (deltaX < 0 ? 1 : -1));
+});
+deckStage.addEventListener("pointercancel", () => {
+  swipeOrigin = null;
+});
 dialog.addEventListener("keydown", (event) => {
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (!activeModel || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === "ArrowRight" || event.key === "PageDown") {
     event.preventDefault();
     goToPresentationSlide(activeSlide + 1);
@@ -286,6 +431,7 @@ dialog.addEventListener("keydown", (event) => {
 });
 
 document.querySelector(".deck-close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("close", cancelSlideTransition);
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
@@ -296,21 +442,10 @@ function staggerHeroTitle() {
   title.setAttribute("aria-label", lines.map((line) => line.textContent).join(" "));
 
   lines.forEach((line, lineIndex) => {
-    const characters = Array.from(line.textContent);
-    const fragment = document.createDocumentFragment();
-    line.setAttribute("aria-hidden", "true");
-
-    characters.forEach((character, characterIndex) => {
-      const span = document.createElement("span");
-      span.className = "stagger-char";
-      span.textContent = character === " " ? "\u00a0" : character;
-      span.style.setProperty("--stagger-delay", `${(0.1 + lineIndex * 0.2 + characterIndex * 0.035).toFixed(3)}s`);
-      fragment.append(span);
-    });
-
-    line.replaceChildren(fragment);
+    line.style.setProperty("--line-delay", `${lineIndex * 110}ms`);
   });
 }
 
 staggerHeroTitle();
 renderModels();
+observeScrollReveal(document.querySelectorAll(".section-heading, .catalog-toolbar, .catalog-note, .archive-banner"));
