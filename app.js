@@ -476,17 +476,6 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 
-function staggerHeroTitle() {
-  const title = document.querySelector("#hero-title");
-  const lines = [...title.querySelectorAll(".hero-title-line")];
-  title.setAttribute("aria-label", lines.map((line) => line.textContent).join(" "));
-
-  lines.forEach((line, lineIndex) => {
-    line.style.setProperty("--line-delay", `${lineIndex * 110}ms`);
-  });
-}
-
-staggerHeroTitle();
 renderHeroDetails(models[0]);
 renderModels();
 observeScrollReveal(document.querySelectorAll(".section-heading, .catalog-toolbar, .catalog-note, .archive-banner"));
