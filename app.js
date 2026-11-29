@@ -150,8 +150,26 @@ function observeScrollReveal(elements) {
   });
 }
 
-function renderHeroDetails(model) {
-  const total = String(models.length).padStart(2, "0");
+const heroScrollIndicator = document.querySelector("#hero-scroll-indicator");
+let heroScrollIndicatorTimer;
+
+function dismissHeroScrollIndicator() {
+  if (!heroScrollIndicator || heroScrollIndicator.classList.contains("is-hidden")) return;
+  heroScrollIndicator.classList.add("is-hidden");
+  window.removeEventListener("scroll", dismissHeroScrollIndicator);
+  window.clearTimeout(heroScrollIndicatorTimer);
+}
+
+if (heroScrollIndicator) {
+  if (window.scrollY > 0) {
+    dismissHeroScrollIndicator();
+  } else {
+    window.addEventListener("scroll", dismissHeroScrollIndicator, { passive: true });
+    heroScrollIndicatorTimer = window.setTimeout(dismissHeroScrollIndicator, 6500);
+  }
+}
+
+function renderHeroDetails(model) {  const total = String(models.length).padStart(2, "0");
   document.querySelector("#hero-watermark").textContent = model.name.toUpperCase();
   document.querySelector("#hero-current-index").textContent = model.number;
   document.querySelector("#hero-total-count").textContent = total;
