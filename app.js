@@ -145,7 +145,7 @@ filters.forEach((button) => {
   });
 });
 
-grid.addEventListener("click", (event) => {
+document.addEventListener("click", (event) => {
   const link = event.target.closest("[data-model]");
   if (!link) return;
   event.preventDefault();
