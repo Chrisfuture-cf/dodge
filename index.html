@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="model-stories.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -82,18 +83,28 @@
     </footer>
 
     <dialog class="model-dialog" id="model-dialog" aria-labelledby="dialog-title">
-      <button class="dialog-close" type="button" aria-label="상세 정보 닫기">×</button>
-      <div class="dialog-art" id="dialog-art">
-        <img src="" alt="">
-        <p class="photo-credit dialog-credit" id="dialog-credit"></p>
-      </div>
-      <div class="dialog-content">
-        <p class="eyebrow" id="dialog-category"></p>
-        <h2 id="dialog-title"></h2>
-        <p class="dialog-period" id="dialog-period"></p>
-        <p class="dialog-description" id="dialog-description"></p>
-        <div class="dialog-divider"></div>
-        <p class="dialog-note">모델의 대표적인 특징을 간결하게 소개합니다. 세부 사양은 모델 연식과 시장에 따라 다를 수 있습니다.</p>
+      <div class="deck-shell">
+        <header class="deck-header">
+          <div class="deck-brand">
+            <span class="wordmark">DODGE<span class="wordmark-slashes" aria-hidden="true">//</span></span>
+            <span class="deck-label">MODEL PRESENTATION</span>
+            <span class="deck-model-name" id="dialog-title"></span>
+          </div>
+          <div class="deck-status">
+            <span class="deck-slide-count" id="deck-slide-count" aria-live="polite"></span>
+            <div class="deck-progress" aria-hidden="true"><span id="deck-progress-bar"></span></div>
+          </div>
+          <button class="deck-close" type="button" aria-label="프레젠테이션 닫기">×</button>
+        </header>
+        <div class="deck-stage" id="deck-stage" tabindex="-1" aria-live="polite"></div>
+        <footer class="deck-footer">
+          <nav class="deck-dots" id="deck-dots" aria-label="프레젠테이션 슬라이드"></nav>
+          <div class="deck-controls">
+            <span class="deck-key-hint">← → 키로 이동</span>
+            <button class="deck-button deck-prev" type="button">← 이전</button>
+            <button class="deck-button deck-next" type="button">다음 →</button>
+          </div>
+        </footer>
       </div>
     </dialog>
   </body>

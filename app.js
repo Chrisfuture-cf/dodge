@@ -99,12 +99,6 @@ const models = [
   }
 ];
 
-const categoryNames = {
-  performance: "퍼포먼스",
-  suv: "SUV",
-  heritage: "헤리티지"
-};
-
 function photoCredit(model) {
   return `사진: <a href="${model.photoPage}" target="_blank" rel="noopener noreferrer">${model.creator}</a> · <a href="${model.licenseUrl}" target="_blank" rel="noopener noreferrer">${model.license}</a>`;
 }
@@ -113,6 +107,14 @@ const grid = document.querySelector("#model-grid");
 const visibleCount = document.querySelector("#visible-count");
 const filters = document.querySelectorAll(".filter-button");
 const dialog = document.querySelector("#model-dialog");
+const deckStage = document.querySelector("#deck-stage");
+const deckDots = document.querySelector("#deck-dots");
+const deckSlideCount = document.querySelector("#deck-slide-count");
+const deckProgressBar = document.querySelector("#deck-progress-bar");
+const deckPrevious = document.querySelector(".deck-prev");
+const deckNext = document.querySelector(".deck-next");
+let activeModel = null;
+let activeSlide = 0;
 
 function renderModels(filter = "all") {
   const shownModels = models.filter((model) => filter === "all" || model.category === filter);
@@ -149,20 +151,140 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest("[data-model]");
   if (!link) return;
   event.preventDefault();
-  const model = models.find((item) => item.number === link.dataset.model);
-  if (!model) return;
-  const dialogImage = document.querySelector("#dialog-art img");
-  dialogImage.src = model.photo;
-  dialogImage.alt = `${model.name} 실제 차량 사진`;
-  document.querySelector("#dialog-credit").innerHTML = photoCredit(model);
-  document.querySelector("#dialog-category").textContent = `${categoryNames[model.category]} / ${model.label}`;
-  document.querySelector("#dialog-title").textContent = model.name;
-  document.querySelector("#dialog-period").textContent = model.period;
-  document.querySelector("#dialog-description").textContent = model.description;
-  dialog.showModal();
+  activeModel = models.find((item) => item.number === link.dataset.model);
+  if (!activeModel) return;
+  activeSlide = 0;
+  renderPresentationSlide();
+  if (!dialog.open) dialog.showModal();
 });
 
-document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+function renderPresentationSlide() {
+  const story = modelStories[activeModel.name];
+  if (!story) throw new Error(`Missing presentation content for ${activeModel.name}`);
+  const slide = story.slides[activeSlide];
+  const slideNumber = String(activeSlide + 1).padStart(2, "0");
+
+  if (slide.type === "cover") {
+    deckStage.innerHTML = `
+      <section class="deck-slide deck-cover" aria-roledescription="slide">
+        <div class="deck-cover-copy">
+          <p class="deck-eyebrow">${slide.kicker}</p>
+          <h2 class="deck-cover-title">${slide.title}</h2>
+          <p class="deck-cover-strap">${slide.strap}</p>
+          <p class="deck-lead">${slide.lead}</p>
+          <div class="deck-tags">${slide.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
+          <p class="deck-period">${activeModel.period} <span>/</span> ${activeModel.label}</p>
+        </div>
+        <figure class="deck-cover-art">
+          <img src="${activeModel.photo}" alt="${activeModel.name} 실제 차량 사진">
+          <figcaption class="photo-credit">${photoCredit(activeModel)}</figcaption>
+          <span class="deck-cover-index">${activeModel.number} / 07</span>
+        </figure>
+      </section>
+    `;
+  } else if (slide.type === "timeline") {
+    deckStage.innerHTML = `
+      <section class="deck-slide deck-content-slide deck-timeline-slide" aria-roledescription="slide">
+        <header class="deck-slide-heading">
+          <p class="deck-eyebrow">${slide.kicker}</p>
+          <h2>${slide.title}</h2>
+          <p class="deck-lead">${slide.lead}</p>
+        </header>
+        <ol class="deck-timeline">
+          ${slide.events.map((event) => `
+            <li>
+              <span class="timeline-year">${event.year}</span>
+              <div><h3>${event.title}</h3><p>${event.body}</p></div>
+            </li>
+          `).join("")}
+        </ol>
+      </section>
+    `;
+  } else if (slide.type === "closing") {
+    deckStage.innerHTML = `
+      <section class="deck-slide deck-content-slide deck-closing-slide" aria-roledescription="slide">
+        <div class="deck-closing-copy">
+          <p class="deck-eyebrow">${slide.kicker}</p>
+          <h2>${slide.title}</h2>
+          <p class="deck-lead">${slide.lead}</p>
+        </div>
+        <ol class="deck-summary-list">
+          ${slide.points.map((point, index) => `<li><span>0${index + 1}</span><p>${point}</p></li>`).join("")}
+        </ol>
+        <div class="deck-source-row">
+          <p>대표 모델 아카이브 · 연식과 시장에 따라 세부 사양은 달라질 수 있습니다.</p>
+          <a href="${story.source}" target="_blank" rel="noopener noreferrer">모델 연혁 참고 <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    `;
+  } else {
+    deckStage.innerHTML = `
+      <section class="deck-slide deck-content-slide deck-chapter-slide" aria-roledescription="slide">
+        <header class="deck-slide-heading">
+          <p class="deck-eyebrow">${slide.kicker}</p>
+          <h2>${slide.title}</h2>
+          <p class="deck-lead">${slide.lead}</p>
+        </header>
+        <div class="deck-card-grid">
+          ${slide.cards.map((card, index) => `
+            <article class="deck-info-card">
+              <span class="deck-card-index">0${index + 1}</span>
+              <p class="deck-card-label">${card.label}</p>
+              <h3>${card.title}</h3>
+              <p>${card.body}</p>
+            </article>
+          `).join("")}
+        </div>
+        <div class="deck-slide-watermark" aria-hidden="true">${activeModel.name.toUpperCase()}</div>
+      </section>
+    `;
+  }
+
+  document.querySelector("#dialog-title").textContent = activeModel.name;
+  deckSlideCount.textContent = `${slideNumber} / ${String(story.slides.length).padStart(2, "0")} · ${activeModel.name.toUpperCase()}`;
+  deckProgressBar.style.width = `${((activeSlide + 1) / story.slides.length) * 100}%`;
+  deckDots.innerHTML = story.slides.map((_, index) => `
+    <button class="deck-dot${index === activeSlide ? " is-active" : ""}" type="button"
+      data-slide-index="${index}" aria-label="슬라이드 ${index + 1} 보기"${index === activeSlide ? ' aria-current="step"' : ""}>
+      <span>${String(index + 1).padStart(2, "0")}</span>
+    </button>
+  `).join("");
+  deckPrevious.disabled = activeSlide === 0;
+  deckNext.disabled = activeSlide === story.slides.length - 1;
+  deckStage.scrollTop = 0;
+}
+
+function goToPresentationSlide(index) {
+  if (!activeModel) return;
+  const story = modelStories[activeModel.name];
+  activeSlide = Math.max(0, Math.min(index, story.slides.length - 1));
+  renderPresentationSlide();
+}
+
+deckPrevious.addEventListener("click", () => goToPresentationSlide(activeSlide - 1));
+deckNext.addEventListener("click", () => goToPresentationSlide(activeSlide + 1));
+deckDots.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-slide-index]");
+  if (button) goToPresentationSlide(Number(button.dataset.slideIndex));
+});
+dialog.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowRight" || event.key === "PageDown") {
+    event.preventDefault();
+    goToPresentationSlide(activeSlide + 1);
+  } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+    event.preventDefault();
+    goToPresentationSlide(activeSlide - 1);
+  } else if (event.key === "Home") {
+    event.preventDefault();
+    goToPresentationSlide(0);
+  } else if (event.key === "End") {
+    event.preventDefault();
+    goToPresentationSlide(modelStories[activeModel.name].slides.length - 1);
+  }
+});
+
+document.querySelector(".deck-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
