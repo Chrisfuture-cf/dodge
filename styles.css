@@ -132,13 +132,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #ff6a70; outline-offs
 .deck-progress span { display: block; height: 100%; width: 0; background: var(--red); transition: width .25s ease; }
 .deck-close { width: 34px; height: 34px; flex: 0 0 auto; border: 1px solid #39393b; background: transparent; color: #c6c1bf; font-size: 22px; cursor: pointer; transition: background .2s, color .2s; }
 .deck-close:hover { background: var(--red); color: white; }
-.deck-stage { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #494447 #171719; }
+.deck-stage { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #494447 #171719; }
 .deck-slide-content { min-height: 100%; }
-.deck-wipe { display: none; position: absolute; z-index: 5; inset: 0; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 3px; overflow: hidden; background: #d0001b; pointer-events: none; }
-.deck-wipe.is-running { display: grid; }
-.deck-wipe-block { display: block; min-width: 0; min-height: 0; background: linear-gradient(135deg, #ed2937, #b50019); transform: scaleX(0); transform-origin: left center; will-change: transform; }
-.deck-wipe-block:nth-child(3n) { background: linear-gradient(135deg, #d5001c, #8e0016); }
-.deck-wipe-block:nth-child(5n) { background: linear-gradient(135deg, #f13943, #bf001a); }
 .deck-slide { position: relative; min-height: 100%; padding: clamp(30px, 5vw, 66px); overflow: hidden; animation: slide-in .3s ease both; }
 @keyframes slide-in { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .deck-eyebrow { margin: 0 0 16px; color: #ff5058; font: 600 10px var(--display); letter-spacing: 2px; }
