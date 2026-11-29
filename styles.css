@@ -63,9 +63,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d78388; outline-offs
 .hero-copy { position: relative; z-index: 2; width: 100%; max-width: 430px; margin-right: -42px; padding: 23px 24px; border: 1px solid var(--glass-edge); border-radius: 3px; background: rgba(15, 19, 21, .42); box-shadow: inset 0 1px 0 var(--glass-glint), 0 22px 50px #0003; -webkit-backdrop-filter: blur(10px) saturate(112%); backdrop-filter: blur(10px) saturate(112%); }
 .eyebrow { margin: 0; color: #a5a19b; font-size: 10px; font-weight: 600; letter-spacing: 1.6px; }
 .eyebrow-line { display: inline-block; width: 17px; height: 1px; margin: 0 9px 3px 0; background: var(--red); }
-.hero h1 { margin: 23px 0 16px; font-size: clamp(35px, 4.1vw, 54px); font-weight: 500; line-height: 1.2; letter-spacing: -.06em; }
-.hero-title-line { display: inline-block; opacity: 0; transform: translateY(12px); animation: hero-line-arrive .65s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--line-delay, 0ms); }
-@keyframes hero-line-arrive { to { opacity: 1; transform: translateY(0); } }
+.hero h1 { margin: 23px 0 16px; font-size: clamp(35px, 4.1vw, 54px); font-weight: 500; line-height: 1.2; letter-spacing: -.06em; animation: hero-title-blur-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes hero-title-blur-in { from { opacity: 0; filter: blur(10px); transform: translateY(7px); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
 .hero-description { margin: 0 0 26px; color: #b7b3ad; font-size: 12px; line-height: 1.9; }
 .hero-link { min-height: 42px; padding: 0 14px; display: inline-flex; align-items: center; gap: 26px; border: 1px solid #e4edf12b; color: #e4e6e5; background: rgba(25, 31, 35, .46); box-shadow: inset 0 1px 0 #ffffff0a; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 10px; font-weight: 500; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
 .hero-link:hover { transform: translateY(-1px); border-color: #e4edf148; background: rgba(45, 52, 56, .64); }
@@ -410,6 +409,5 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d78388; outline-offs
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  .hero-title-line { animation-delay: 0ms !important; }
   .deck-slide.is-entering .deck-reveal { animation-delay: 0ms !important; }
 }
