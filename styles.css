@@ -51,7 +51,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d78388; outline-offs
   padding: 56px max(24px, calc((100% - 1240px) / 2)) 26px;
   display: grid;
   grid-template-columns: minmax(300px, .78fr) minmax(0, 1.22fr);
-  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
   align-items: start;
   overflow: hidden;
   border-bottom: 1px solid #ffffff12;
@@ -95,6 +95,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d78388; outline-offs
 .hero-feature-link strong { font-size: 10px; font-weight: 500; letter-spacing: .7px; }
 .feature-arrow { margin-left: auto; color: #8f8983; font-size: 12px; transition: color .2s ease, transform .2s ease; }
 .hero-feature-link:hover .feature-arrow { transform: translate(2px, -2px); color: var(--red); }
+.hero-scroll-indicator { grid-column: 1 / -1; grid-row: 4; width: max-content; min-height: 44px; margin: 3px auto 0; display: flex; flex-direction: column; align-items: center; gap: 5px; color: #8d9496; text-decoration: none; transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s; }
+.hero-scroll-indicator:hover { color: #d7dad8; }
+.hero-scroll-indicator.is-hidden { opacity: 0; transform: translateY(5px); visibility: hidden; pointer-events: none; }
+.scroll-mouse { position: relative; width: 15px; height: 23px; border: 1px solid #aeb8bc75; border-radius: 9px; }
+.scroll-wheel { position: absolute; top: 4px; left: 50%; width: 2px; height: 5px; border-radius: 2px; background: var(--red); transform: translateX(-50%); animation: scroll-wheel-motion 1.35s ease-in-out infinite; }
+@keyframes scroll-wheel-motion { 0% { opacity: 0; transform: translate(-50%, 0); } 25% { opacity: 1; } 80% { opacity: .8; } 100% { opacity: 0; transform: translate(-50%, 8px); } }
+.scroll-label { color: inherit; font-size: 7px; font-weight: 500; letter-spacing: 1.5px; }
 
 .scroll-reveal { opacity: 0; transform: translateY(15px); transition: opacity .65s ease var(--reveal-delay, 0ms), transform .65s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms); }
 .scroll-reveal.is-revealed { opacity: 1; transform: translateY(0); }
@@ -277,13 +284,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d78388; outline-offs
   .deck-info-card { padding: 20px 17px; }
 }
 @media (max-width: 760px) {
-  .hero { min-height: 0; padding: 48px 5% 24px; grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; align-items: start; }
+  .hero { min-height: 0; padding: 48px 5% 24px; grid-template-columns: 1fr; grid-template-rows: auto auto auto auto auto; align-items: start; }
   .hero-copy { max-width: 550px; margin-right: 0; }
   .hero h1 { font-size: clamp(35px, 6.4vw, 47px); }
   .hero-art { grid-column: 1; grid-row: 2; width: 100%; min-height: 0; height: clamp(340px, 48vw, 460px); }
   .hero-car { width: 100%; max-width: 930px; }
   .hero-specs { grid-row: 3; }
   .hero-feature-links { grid-row: 4; }
+  .hero-scroll-indicator { grid-row: 5; }
 }
 @media (max-width: 620px) {
   html { scroll-padding-top: 64px; }
@@ -316,6 +324,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d78388; outline-offs
   .hero-feature-link { gap: 5px; }
   .feature-index { font-size: 8px; }
   .hero-feature-link strong { font-size: 8px; letter-spacing: .2px; }
+  .hero-scroll-indicator { min-height: 40px; margin-top: 0; }
+  .scroll-mouse { width: 14px; height: 21px; }
+  .scroll-label { font-size: 6px; }
   .feature-arrow { font-size: 10px; }
   .section-wrap { padding: 67px 6% 60px; }
   .section-heading { display: block; margin-bottom: 26px; }
