@@ -108,13 +108,24 @@ const visibleCount = document.querySelector("#visible-count");
 const filters = document.querySelectorAll(".filter-button");
 const dialog = document.querySelector("#model-dialog");
 const deckStage = document.querySelector("#deck-stage");
+const deckSlideContent = document.querySelector("#deck-slide-content");
 const deckDots = document.querySelector("#deck-dots");
 const deckSlideCount = document.querySelector("#deck-slide-count");
 const deckProgressBar = document.querySelector("#deck-progress-bar");
 const deckPrevious = document.querySelector(".deck-prev");
 const deckNext = document.querySelector(".deck-next");
+const deckWipe = document.querySelector("#deck-wipe");
+const wipeBlocks = Array.from({ length: 32 }, () => {
+  const block = document.createElement("span");
+  block.className = "deck-wipe-block";
+  return block;
+});
+deckWipe.append(...wipeBlocks);
 let activeModel = null;
 let activeSlide = 0;
+let isTransitioning = false;
+let transitionToken = 0;
+let activeWipeAnimations = [];
 
 function renderModels(filter = "all") {
   const shownModels = models.filter((model) => filter === "all" || model.category === filter);
@@ -151,6 +162,7 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest("[data-model]");
   if (!link) return;
   event.preventDefault();
+  cancelPresentationTransition();
   activeModel = models.find((item) => item.number === link.dataset.model);
   if (!activeModel) return;
   activeSlide = 0;
@@ -165,7 +177,7 @@ function renderPresentationSlide() {
   const slideNumber = String(activeSlide + 1).padStart(2, "0");
 
   if (slide.type === "cover") {
-    deckStage.innerHTML = `
+    deckSlideContent.innerHTML = `
       <section class="deck-slide deck-cover" aria-roledescription="slide">
         <div class="deck-cover-copy">
           <p class="deck-eyebrow">${slide.kicker}</p>
@@ -183,7 +195,7 @@ function renderPresentationSlide() {
       </section>
     `;
   } else if (slide.type === "timeline") {
-    deckStage.innerHTML = `
+    deckSlideContent.innerHTML = `
       <section class="deck-slide deck-content-slide deck-timeline-slide" aria-roledescription="slide">
         <header class="deck-slide-heading">
           <p class="deck-eyebrow">${slide.kicker}</p>
@@ -201,7 +213,7 @@ function renderPresentationSlide() {
       </section>
     `;
   } else if (slide.type === "closing") {
-    deckStage.innerHTML = `
+    deckSlideContent.innerHTML = `
       <section class="deck-slide deck-content-slide deck-closing-slide" aria-roledescription="slide">
         <div class="deck-closing-copy">
           <p class="deck-eyebrow">${slide.kicker}</p>
@@ -218,7 +230,7 @@ function renderPresentationSlide() {
       </section>
     `;
   } else {
-    deckStage.innerHTML = `
+    deckSlideContent.innerHTML = `
       <section class="deck-slide deck-content-slide deck-chapter-slide" aria-roledescription="slide">
         <header class="deck-slide-heading">
           <p class="deck-eyebrow">${slide.kicker}</p>
@@ -249,16 +261,90 @@ function renderPresentationSlide() {
       <span>${String(index + 1).padStart(2, "0")}</span>
     </button>
   `).join("");
-  deckPrevious.disabled = activeSlide === 0;
-  deckNext.disabled = activeSlide === story.slides.length - 1;
+  deckStage.setAttribute("aria-busy", String(isTransitioning));
+  deckPrevious.disabled = isTransitioning || activeSlide === 0;
+  deckNext.disabled = isTransitioning || activeSlide === story.slides.length - 1;
+  deckDots.querySelectorAll("button").forEach((button) => {
+    button.disabled = isTransitioning;
+  });
   deckStage.scrollTop = 0;
 }
 
-function goToPresentationSlide(index) {
-  if (!activeModel) return;
+function cancelPresentationTransition() {
+  transitionToken += 1;
+  activeWipeAnimations.forEach((animation) => animation.cancel());
+  activeWipeAnimations = [];
+  deckWipe.classList.remove("is-running");
+  isTransitioning = false;
+  deckStage.setAttribute("aria-busy", "false");
+}
+
+async function goToPresentationSlide(index) {
+  if (!activeModel || isTransitioning) return;
   const story = modelStories[activeModel.name];
-  activeSlide = Math.max(0, Math.min(index, story.slides.length - 1));
+  const nextSlide = Math.max(0, Math.min(index, story.slides.length - 1));
+  if (nextSlide === activeSlide) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof Element.prototype.animate !== "function") {
+    activeSlide = nextSlide;
+    renderPresentationSlide();
+    return;
+  }
+
+  isTransitioning = true;
+  const currentToken = ++transitionToken;
+  const currentModel = activeModel;
+  const columns = 8;
+  deckStage.scrollTop = 0;
+  deckWipe.classList.add("is-running");
+  deckStage.setAttribute("aria-busy", "true");
+  deckPrevious.disabled = true;
+  deckNext.disabled = true;
+  deckDots.querySelectorAll("button").forEach((button) => {
+    button.disabled = true;
+  });
+
+  activeWipeAnimations = wipeBlocks.map((block, index) => {
+    const row = Math.floor(index / columns);
+    const column = index % columns;
+    return block.animate(
+      [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+      { duration: 190, delay: (row + column) * 11, easing: "cubic-bezier(.72, 0, .24, 1)", fill: "forwards" }
+    );
+  });
+  await Promise.all(activeWipeAnimations.map((animation) => animation.finished.catch(() => {})));
+  if (currentToken !== transitionToken || !dialog.open || activeModel !== currentModel) return;
+
+  activeSlide = nextSlide;
   renderPresentationSlide();
+  deckWipe.classList.add("is-running");
+  deckStage.setAttribute("aria-busy", "true");
+  deckPrevious.disabled = true;
+  deckNext.disabled = true;
+  deckDots.querySelectorAll("button").forEach((button) => {
+    button.disabled = true;
+  });
+  activeWipeAnimations = wipeBlocks.map((block, index) => {
+    const row = Math.floor(index / columns);
+    const column = index % columns;
+    return block.animate(
+      [{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }],
+      { duration: 190, delay: (columns - 1 - column + row) * 11, easing: "cubic-bezier(.72, 0, .24, 1)", fill: "forwards" }
+    );
+  });
+  await Promise.all(activeWipeAnimations.map((animation) => animation.finished.catch(() => {})));
+  if (currentToken !== transitionToken) return;
+
+  activeWipeAnimations.forEach((animation) => animation.cancel());
+  activeWipeAnimations = [];
+  deckWipe.classList.remove("is-running");
+  isTransitioning = false;
+  deckStage.setAttribute("aria-busy", "false");
+  deckPrevious.disabled = activeSlide === 0;
+  deckNext.disabled = activeSlide === story.slides.length - 1;
+  deckDots.querySelectorAll("button").forEach((button) => {
+    button.disabled = false;
+  });
 }
 
 deckPrevious.addEventListener("click", () => goToPresentationSlide(activeSlide - 1));
@@ -285,6 +371,7 @@ dialog.addEventListener("keydown", (event) => {
 });
 
 document.querySelector(".deck-close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("close", cancelPresentationTransition);
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });

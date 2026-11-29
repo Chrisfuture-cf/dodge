@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=f043290">
-    <script src="model-stories.js?v=f043290" defer></script>
-    <script src="app.js?v=f043290" defer></script>
+    <link rel="stylesheet" href="styles.css?v=block-wipe-1">
+    <script src="model-stories.js?v=block-wipe-1" defer></script>
+    <script src="app.js?v=block-wipe-1" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -96,7 +96,10 @@
           </div>
           <button class="deck-close" type="button" aria-label="프레젠테이션 닫기">×</button>
         </header>
-        <div class="deck-stage" id="deck-stage" tabindex="-1" aria-live="polite"></div>
+        <div class="deck-stage" id="deck-stage" tabindex="-1" aria-live="polite">
+          <div class="deck-slide-content" id="deck-slide-content"></div>
+          <div class="deck-wipe" id="deck-wipe" aria-hidden="true"></div>
+        </div>
         <footer class="deck-footer">
           <nav class="deck-dots" id="deck-dots" aria-label="프레젠테이션 슬라이드"></nav>
           <div class="deck-controls">
